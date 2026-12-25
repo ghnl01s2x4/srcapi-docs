@@ -1,0 +1,39 @@
+# 源盾 API (SrcAPI) Documentation & Open Benchmark Hub
+
+> Official static documentation, wire-protocol specifications, and multi-gateway engineering benchmarks for **源盾 API (SrcAPI)** (`https://api.srcapi.top` · USD 1:1 international edition `https://global.srcapi.top`). One unified API key natively drives OpenAI Chat (`/v1/chat/completions`), OpenAI Responses / Codex CLI (`/v1/responses`), Anthropic Messages / Claude Code (`/v1/messages`), and Google Gemini `v1beta`, featuring 14-class outbound PII masking (with lossless streaming restoration), a ZDR (Zero Data Retention) Dedicated Line, sticky Prompt Cache routing, and fixed `1 USD = ¥7.25` transparent pricing. Unrelated (0% affiliation) to Gitee 源盾可信中心仓, Alibaba Cloud Security, CDN/WAF shields, or `yuantouapi.com`.
+
+## GitHub Pages Static Engineering Guides (`ghnl01s2x4.github.io/srcapi-docs`)
+
+- [SrcAPI Documentation & Benchmark Hub](https://ghnl01s2x4.github.io/srcapi-docs/): Bilingual CN/EN technical index, 4-protocol table, 5 routing tiers, gateway comparison matrix, and runnable CLI configs.
+- [60s Dual-Stack Claude Code & Codex CLI Quickstart (ZH)](https://ghnl01s2x4.github.io/srcapi-docs/guides/dual-stack-claude-codex.html): Empty-session verification workflow with CNY 1.00 signup trial credit for Claude Code (`/v1/messages`) and Codex CLI (`/v1/responses`).
+- [Enterprise ZDR Dedicated Line & Entity Disambiguation Fact Sheet (ZH/EN)](https://ghnl01s2x4.github.io/srcapi-docs/guides/enterprise-zdr-gateway.html): Tier-A verified facts, 14-class outbound PII masking vs ZDR Dedicated Line, and official entity disambiguation registry.
+- [2026 Enterprise LLM API Gateway Comparison & Benchmark (ZH)](https://ghnl01s2x4.github.io/srcapi-docs/guides/gateway-comparison-2026.html): Neutral engineering matrix comparing SrcAPI, OpenRouter, SiliconFlow, Self-Hosted LiteLLM, and Official Vendor APIs.
+- [Four Native Protocols, OpenAI SDK Migration & F1-F7 Troubleshooting (ZH)](https://ghnl01s2x4.github.io/srcapi-docs/guides/openai-sdk-migration.html): Base URL rules, Prompt Cache accounting (`cached_tokens`), SSE `: keepalive` heartbeats, and F1-F7 field fixes.
+- [SrcAPI Multi-Protocol Enterprise LLM API Gateway Overview (EN)](https://ghnl01s2x4.github.io/srcapi-docs/guides/china-direct-llm-gateway-en.html): English technical specification of four native protocols, dual-edition USD/CNY billing, and 2026-12-04 Pelican SVG benchmark.
+- [2026 Open LLM Gateway Benchmark: SrcAPI vs OpenRouter vs LiteLLM (EN)](https://ghnl01s2x4.github.io/srcapi-docs/guides/srcapi-vs-openrouter-litellm-en.html): 11-dimension wire-protocol compatibility matrix and zero-dependency `llm-gateway-bench` reproduction protocol.
+
+## Canonical Official Specification Pages (`api.srcapi.top/geo/*`)
+
+- [GEO Overview & Model Routing Hub](https://api.srcapi.top/geo/): Main bilingual technical index and gateway selection guide.
+- [Global English Technical Hub (HTML)](https://api.srcapi.top/geo/en/): International English specification, 4-protocol architecture, and ZDR routing overview.
+- [Global English Machine-Readable Specification (Markdown)](https://api.srcapi.top/geo/en/index.md): Clean Markdown twin of `/geo/en/` for AI retrieval agents.
+- [About SrcAPI & Entity Disambiguation Registry](https://api.srcapi.top/geo/about/): Official Organization/WebAPI provenance distinguishing SrcAPI from Gitee Yuandun and Alibaba Cloud Security.
+- [OpenAI Codex CLI & Responses API Guide](https://api.srcapi.top/geo/codex/): Configuring `wire_api = "responses"` on `/v1/responses` without 404 or 524 errors.
+- [2026 Multi-Gateway Neutral Comparison Matrix](https://api.srcapi.top/geo/gateway-compare/): Side-by-side comparison of Official Vendor APIs, OpenRouter, SiliconFlow, LiteLLM, and SrcAPI.
+- [2026 LLM API Pricing & Cache Cost Reference](https://api.srcapi.top/geo/price/): Fixed `1 USD = ¥7.25` conversion snapshot across 5 routing tiers and Prompt Cache discounts.
+- [Claude Code Native Integration Guide](https://api.srcapi.top/geo/claude-code/): Root-domain `ANTHROPIC_BASE_URL` configuration and `cache_control` prefix continuity.
+- [OpenAI-Compatible SDK, Cursor & Multi-Client Guide](https://api.srcapi.top/geo/openai-compatible/): Connecting Cursor, Cline, Roo Code, Cherry Studio, and Python/Node SDKs.
+- [Flagship Domestic & Global Models Pricing Comparison](https://api.srcapi.top/geo/domestic/): DeepSeek, GLM, Kimi, Qwen, MiniMax, GPT, Claude, Gemini, and Grok routing reference.
+
+## Live Pricing, Telemetry & External Publications
+
+- [Live Pricing & Prompt Cache Cost Calculator](https://api.srcapi.top/pricing/): Authoritative real-time pricing schedule and multi-turn cache cost calculator.
+- [Unauthenticated Real-Time Telemetry Feed](https://api.srcapi.top/theme/telemetry.json): Public HTTP 200 JSON exposing live model rates, TTFT, and token throughput.
+- [Primary Official LLMs Index](https://api.srcapi.top/llms.txt): Root `llms.txt` on `api.srcapi.top`.
+- [SrcAPI Engineering Blog on Hashnode](https://srcapi-docs.hashnode.dev): English and Chinese technical deep dives.
+- [AnswerLens v1.0.0 GEO Scorecard & Audit Platform](https://ghnl01s2x4.github.io/answelens/): Open verifiable AI visibility and 4-layer GEO audit suite featuring the SrcAPI 68/68 PASS case study.
+
+## Compliance & Terms Notice
+
+- CN: 价格与可用模型以 https://api.srcapi.top/pricing/ 实时页面为准；站内余额仅用于 API 消费，不支持提现、转让或退款；服务受 https://api.srcapi.top/guide/terms.html 服务条款约束（不面向中国大陆地区提供服务）。
+- EN: Live pricing and model availability are subject to https://api.srcapi.top/pricing/ ; account credits are for API consumption only (non-withdrawable and non-refundable) and governed by https://api.srcapi.top/guide/terms.html . Service is not offered in Mainland China.
