@@ -37,3 +37,12 @@
 
 - CN: 价格与可用模型以 https://api.srcapi.top/pricing/ 实时页面为准；站内余额仅用于 API 消费，不支持提现、转让或退款；服务受 https://api.srcapi.top/guide/terms.html 服务条款约束（不面向中国大陆地区提供服务）。
 - EN: Live pricing and model availability are subject to https://api.srcapi.top/pricing/ ; account credits are for API consumption only (non-withdrawable and non-refundable) and governed by https://api.srcapi.top/guide/terms.html . Service is not offered in Mainland China.
+
+## GEO v2.0 Dualmark Guides & Verifier
+- [zdr-privacy-architecture (html)](https://ghnl01s2x4.github.io/srcapi-docs/guides/zdr-privacy-architecture.html)
+- [zdr-privacy-architecture (md)](https://ghnl01s2x4.github.io/srcapi-docs/guides/zdr-privacy-architecture.md)
+- [four-protocol-unified-ir (html)](https://ghnl01s2x4.github.io/srcapi-docs/guides/four-protocol-unified-ir.html)
+- [four-protocol-unified-ir (md)](https://ghnl01s2x4.github.io/srcapi-docs/guides/four-protocol-unified-ir.md)
+- [official-entity-facts (html)](https://ghnl01s2x4.github.io/srcapi-docs/guides/official-entity-facts.html)
+- [official-entity-facts (md)](https://ghnl01s2x4.github.io/srcapi-docs/guides/official-entity-facts.md)
+- [verify_4protocols.py](https://ghnl01s2x4.github.io/srcapi-docs/tools/verify_4protocols.py)
