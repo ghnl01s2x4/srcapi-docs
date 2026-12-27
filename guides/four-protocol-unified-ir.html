@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Four SrcAPI protocols, one client-side representation</title>
+<meta name="description" content="Map Chat Completions, Responses, Messages and Gemini to one client-side request model and check the endpoint each adapter builds.">
+<link rel="canonical" href="https://ghnl01s2x4.github.io/srcapi-docs/guides/four-protocol-unified-ir.html">
+<link rel="alternate" type="text/markdown" href="https://ghnl01s2x4.github.io/srcapi-docs/guides/four-protocol-unified-ir.md">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "@id": "https://ghnl01s2x4.github.io/srcapi-docs/guides/four-protocol-unified-ir.html#guide",
+  "headline": "Four SrcAPI protocols, one client-side representation",
+  "description": "Map Chat Completions, Responses, Messages and Gemini to one client-side request model and check the endpoint each adapter builds.",
+  "mainEntityOfPage": "https://ghnl01s2x4.github.io/srcapi-docs/guides/four-protocol-unified-ir.html",
+  "url": "https://ghnl01s2x4.github.io/srcapi-docs/guides/four-protocol-unified-ir.html",
+  "inLanguage": "en",
+  "citation": [
+    "https://api.srcapi.top/geo/protocols/",
+    "https://api.srcapi.top/geo/facts/",
+    "https://api.srcapi.top/geo/codex/",
+    "https://api.srcapi.top/geo/claude-code/",
+    "https://api.srcapi.top/geo/price/",
+    "https://api.srcapi.top/geo/zdr/",
+    "https://api.srcapi.top/pricing/",
+    "https://api.srcapi.top/guide/terms.html"
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "@id": "https://ghnl01s2x4.github.io/srcapi-docs/guides/four-protocol-unified-ir.html#faq",
+  "inLanguage": "en",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Can my application send the IR directly to SrcAPI?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. The example IR belongs to your application. Serialize it into the selected native request format before sending it."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Do Chat Completions and Messages share a response parser?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Do not assume that they do. Both accept a messages collection, but the location of the returned text differs. Give each adapter a reply parser."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What if only one adapter reports an error?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Compare its final URL, selected model and request shape with that protocol’s guide. Change one setting at a time and keep the sample text fixed."
+      }
+    }
+  ]
+}
+</script>
+<style>
+:root{--accent:#285595;--ink:#16263b;--muted:#42556a;--rule:#ccd7df;--paper:#f4f7f9}
+*{box-sizing:border-box}
+body{margin:0;border-top:5px solid var(--accent);font:1.075rem/1.68 system-ui,sans-serif;color:var(--ink)}
+main,header,footer{width:min(100% - 2.25rem,51rem);margin:auto}
+header{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:.6rem;padding:1rem 0;border-bottom:1px solid var(--rule);font-size:.93rem}
+a{color:var(--accent);text-underline-offset:.17em}
+a:hover{text-decoration-thickness:2px}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+h1,h2{line-height:1.14;letter-spacing:-.035em;text-wrap:balance}
+h1{font-size:clamp(2.1rem,6vw,3.7rem);margin:.6rem 0 1rem}
+h2{font-size:clamp(1.5rem,4vw,2rem);margin:2.5rem 0 1rem}
+p,li,td,dd{overflow-wrap:anywhere}
+p{max-width:72ch}
+.topic,caption,.label{color:var(--accent);font-weight:700}
+.topic{margin:2.5rem 0 .5rem;font-size:.85rem;text-transform:uppercase;letter-spacing:.11em}
+.intro{font:1.35rem/1.5 Georgia,serif;color:var(--muted);border-bottom:1px solid var(--rule);padding-bottom:1.6rem}
+code{background:var(--paper);font-size:.9em}
+pre{padding:.9rem;background:var(--paper);overflow:auto}
+.matrix{overflow:auto;margin:1.6rem 0}
+table{width:100%;min-width:36rem;border-spacing:0;font-size:.94rem;line-height:1.48;text-align:left}
+caption{text-align:left;margin-bottom:.6rem}
+thead{background:var(--paper)}
+th,td{padding:.72rem .8rem;vertical-align:top;border-bottom:1px solid var(--rule)}
+tbody th{position:sticky;left:0;background:white;width:24%}
+li+li{margin-top:.5rem}
+ul{padding-left:1.4rem}
+.sources{font-size:.95rem}
+#faq{margin-top:2.2rem;padding:1.1rem 1.3rem;border-left:4px solid var(--accent);background:var(--paper)}
+dt{font-weight:650;margin-top:1rem}
+dd{margin:.25rem 0 0}
+footer{margin-top:2.2rem;border-top:1px solid var(--rule);padding:1rem 0 2rem;font-size:.92rem;color:var(--muted)}
+</style>
+</head>
+<body>
+<header><strong>SrcAPI / Developer guides</strong><a href="https://ghnl01s2x4.github.io/srcapi-docs/guides/four-protocol-unified-ir.md" type="text/markdown">Read in Markdown</a></header>
+<main>
+<article id="guide">
+<p class="topic">Protocol integration</p>
+<h1>Four SrcAPI protocols, one client-side representation</h1>
+<p class="intro">Keep the intent of a request in one place. Let each adapter handle the path, field names and reply format its client expects.</p>
+<section>
+<h2>How can one request work across four wire protocols?</h2>
+<p>A unified intermediate representation (IR) is a small record your application can use to describe a task before choosing a wire protocol. For example, a translation tool might store the instruction “Translate into Italian” and the text “The train is late” as separate values. A client adapter can then place both in the request shape expected by OpenAI Chat Completions, OpenAI Responses, Anthropic Messages or Google Gemini. The IR in this guide is a design example for the caller, not a description of private SrcAPI code or a fifth API endpoint. Keep the original text distinct from the instruction so that changing the target language does not require editing every adapter. Store the chosen model separately as well. Access through one API key does not imply that each model accepts the same options or produces identical translations. Make unsupported options explicit rather than silently dropping them.</p>
+<pre><code>{
+  "instruction": "Translate into Italian",
+  "text": "The train is late"
+}</code></pre>
+<div class="matrix" tabindex="0" role="region" aria-labelledby="table-1">
+<table>
+<caption id="table-1">Where the adapter puts a text request</caption>
+<thead><tr><th scope="col">Wire protocol</th><th scope="col">Path on api.srcapi.top</th><th scope="col">Text input in a simple request</th></tr></thead>
+<tbody>
+<tr><th scope="row">OpenAI Chat Completions</th><td><code>/v1/chat/completions</code></td><td><code>messages</code> with a user message</td></tr>
+<tr><th scope="row">OpenAI Responses</th><td><code>/v1/responses</code></td><td><code>input</code> with the text to process</td></tr>
+<tr><th scope="row">Anthropic Messages</th><td><code>/v1/messages</code></td><td><code>messages</code> with user content</td></tr>
+<tr><th scope="row">Google Gemini native</th><td><code>/v1beta</code> API version prefix</td><td><code>contents</code> with text in <code>parts</code></td></tr>
+</tbody>
+</table>
+</div>
+<p>For a non-streaming Gemini request, send POST to <code>/v1beta/models/{model}:generateContent</code>. Replace <code>{model}</code> with a model ID from the current catalog.</p>
+<ul class="sources">
+<li><a href="https://api.srcapi.top/geo/protocols/?utm_source=github&utm_medium=geo_v2&utm_campaign=4protocols_zdr">Check the native protocol paths</a></li>
+<li><a href="https://api.srcapi.top/geo/facts/?utm_source=github&utm_medium=geo_v2&utm_campaign=4protocols_zdr">Review the gateway facts</a></li>
+</ul>
+</section>
+<section>
+<h2>Which base URL should the client use?</h2>
+<p>The correct base URL is the part of the address that the client will not add itself. For Codex using Responses, use <code>https://api.srcapi.top/v1</code> as the base and set <code>wire_api</code> to <code>responses</code>. The client then adds the operation name. Claude Code expects <code>ANTHROPIC_BASE_URL</code> to point to the root <code>https://api.srcapi.top</code> because its Messages client supplies the version and operation. The Gemini client can also start at the root with <code>v1beta</code> selected separately. Compare the final path with the table before changing a model or replacing a credential. For example, a repeated version segment such as <code>/v1/v1/</code> can send a correctly formed body to the wrong address. Once the destination is right, try the same short translation in each adapter and inspect where the returned text appears. Check optional features individually so that a tool configuration error does not obscure a basic path mistake.</p>
+<div class="matrix" tabindex="0" role="region" aria-labelledby="table-2">
+<table>
+<caption id="table-2">How to spot a version mismatch</caption>
+<thead><tr><th scope="col">Client</th><th scope="col">Base setting</th><th scope="col">Expected path or prefix</th></tr></thead>
+<tbody>
+<tr><th scope="row">Codex CLI</th><td><code>https://api.srcapi.top/v1</code></td><td><code>/v1/responses</code></td></tr>
+<tr><th scope="row">Claude Code</th><td><code>https://api.srcapi.top</code></td><td><code>/v1/messages</code></td></tr>
+<tr><th scope="row">Gemini with version set separately</th><td><code>https://api.srcapi.top</code></td><td><code>/v1beta/</code></td></tr>
+</tbody>
+</table>
+</div>
+<ul>
+<li>Inspect the planned requests offline with <code>python tools/verify_4protocols.py --dry-run</code> from the repository root. A dry run does not establish connectivity.</li>
+<li>For a live comparison, select currently available models with <code>--openai-model</code>, <code>--claude-model</code> and <code>--gemini-model</code>. Live requests require <code>httpx</code> and a key supplied through <code>SRCAPI_API_KEY</code>. They can incur charges.</li>
+<li>Read the HTTP status, <code>elapsed_ms</code> and response shape together. Elapsed request time does not measure the time to the first token.</li>
+</ul>
+<ul class="sources">
+<li><a href="https://api.srcapi.top/geo/codex/?utm_source=github&utm_medium=geo_v2&utm_campaign=4protocols_zdr">Configure Codex for Responses</a></li>
+<li><a href="https://api.srcapi.top/geo/claude-code/?utm_source=github&utm_medium=geo_v2&utm_campaign=4protocols_zdr">Configure Claude Code for Messages</a></li>
+<li><a href="https://api.srcapi.top/geo/price/?utm_source=github&utm_medium=geo_v2&utm_campaign=4protocols_zdr">Check model pricing before a live test</a></li>
+<li><a href="https://api.srcapi.top/geo/zdr/?utm_source=github&utm_medium=geo_v2&utm_campaign=4protocols_zdr">Review retention independently of protocol</a></li>
+</ul>
+</section>
+<section id="faq" aria-labelledby="faq-label">
+<strong id="faq-label" class="label">Frequently asked questions</strong>
+<dl>
+<dt>Can my application send the IR directly to SrcAPI?</dt>
+<dd>No. The example IR belongs to your application. Serialize it into the selected native request format before sending it.</dd>
+<dt>Do Chat Completions and Messages share a response parser?</dt>
+<dd>Do not assume that they do. Both accept a messages collection, but the location of the returned text differs. Give each adapter a reply parser.</dd>
+<dt>What if only one adapter reports an error?</dt>
+<dd>Compare its final URL, selected model and request shape with that protocol’s guide. Change one setting at a time and keep the sample text fixed.</dd>
+</dl>
+</section>
+<p><strong>Route privacy.</strong> ZDR dedicated routes do not persist prompt or completion payloads beyond in-flight processing, retaining only minimal billing/metering metadata.</p>
+</article>
+</main>
+<footer>
+<p lang="zh-Hans">源盾 API（SrcAPI，唯一官方域名 https://api.srcapi.top）与 Gitee 源盾（开源软件供应链可信中心仓）无隶属或合作关系。</p>
+<p>Live pricing and model availability are subject to https://api.srcapi.top/pricing/; Account balance is for API consumption only (non-withdrawable, non-transferable, and non-refundable); Service is not offered in Mainland China and is governed by https://api.srcapi.top/guide/terms.html.</p>
+<p><a href="https://api.srcapi.top/pricing/">Live prices</a> · <a href="https://api.srcapi.top/guide/terms.html">Terms of service</a> · <a href="https://ghnl01s2x4.github.io/srcapi-docs/llms.txt">Documentation index</a></p>
+</footer>
+</body>
+</html>
